@@ -1,0 +1,58 @@
+{
+    "elements": [
+        {
+            "type": "ValidationTextBox",
+            "name": "Host",
+            "caption": "Adresse des Mediola-Gateways",
+            "validate": "^[A-Za-z0-9.-]+(:[0-9]+)?$"
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "Address",
+            "caption": "Rollladen-ID (8 Zeichen)",
+            "validate": "^[0-9A-Fa-f]{8}$"
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "TimeUp",
+            "caption": "Fahrzeit ganz hoch",
+            "suffix": "Sekunden",
+            "digits": 1,
+            "minimum": 1,
+            "maximum": 300
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "TimeDown",
+            "caption": "Fahrzeit ganz runter",
+            "suffix": "Sekunden",
+            "digits": 1,
+            "minimum": 1,
+            "maximum": 300
+        },
+        {
+            "type": "CheckBox",
+            "name": "Swap",
+            "caption": "Hoch und runter vertauschen"
+        }
+    ],
+    "actions": [
+        {
+            "type": "Button",
+            "caption": "Rollläden am Gateway suchen",
+            "onClick": "echo ROTO_Search($id);"
+        },
+        {
+            "type": "RowLayout",
+            "items": [
+                { "type": "Button", "caption": "Hoch", "onClick": "IPS_RequestAction($id, 'Move', 0);" },
+                { "type": "Button", "caption": "Stopp", "onClick": "IPS_RequestAction($id, 'Move', 2);" },
+                { "type": "Button", "caption": "Runter", "onClick": "IPS_RequestAction($id, 'Move', 4);" }
+            ]
+        }
+    ],
+    "status": [
+        { "code": 102, "icon": "active", "caption": "Rollladen eingerichtet" },
+        { "code": 104, "icon": "inactive", "caption": "Bitte Gateway-Adresse und Rollladen-ID eintragen" }
+    ]
+}

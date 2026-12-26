@@ -1,0 +1,12 @@
+{
+    "id": "{0FA835C2-FB83-4CD1-AAA2-71BCFAB8538A}",
+    "name": "RotoRollladen",
+    "type": 3,
+    "vendor": "Roto",
+    "aliases": ["Roto Rollladen (Mediola)"],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "ROTO",
+    "url": "https://github.com/reblade69/SymconRotoRollladen"
+}
